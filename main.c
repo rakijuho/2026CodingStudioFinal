@@ -410,6 +410,7 @@ void searchOrder()
         if (strstr(list[i]->customer, keyword) != NULL)
         {
             printOneOrderDetail(list[i], i);
+            found++;
         }
     }
     if (found == 0)
@@ -496,17 +497,17 @@ void removeOrder()
     }
     printOneOrderDetail(list[no - 1], no - 1);
 
-    if(list[no-1]->status !=0)
+    if (list[no - 1]->status != 0)
     {
         printf("Only waiting orders can be canceled");
         return;
     }
-    free(list[no-1]);
+    free(list[no - 1]);
     for (int i = 0; i < count; i++)
     {
-        list[i] = list[i+1];
+        list[i] = list[i + 1];
     }
-    
+
     count--;
 
     printf("Order canceled.\n");
@@ -544,18 +545,18 @@ void startCooking()
     // p->remain_time =30
     // print(cooking started)
 
-    if(p->status == 1)
+    if (p->status == 1)
     {
         printf("Order is already being cooked.\n");
     }
-    if(p->status == 2)
+    if (p->status == 2)
     {
         printf("Order is already cooked.\n");
     }
 
     p->status = 1;
     p->remain_time = 30;
-    
+
     printf("Cooking started for %s. (30min left)\n", p->customer);
 }
 
@@ -583,10 +584,10 @@ void printReport()
     printf("\n===== Kitchen Sales & Status Report =====\n");
     // order cokking -> not profit, the customer cant pay : sales, status
     // compleated : sales, status
-    for(int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++)
     {
         status_count[list[i]->status]++;
-        if(list[i]->status == 2)
+        if (list[i]->status == 2)
         {
             completed_sales += list[i]->total;
         }
@@ -595,7 +596,7 @@ void printReport()
             pending_sales += list[i]->total;
         }
     }
-    for(int i = 0; i < STATUS_COUNT; i++)
+    for (int i = 0; i < STATUS_COUNT; i++)
     {
         printf("%s : %d\n", status_names[i], status_count[i]);
     }
@@ -615,50 +616,50 @@ void printReport()
     {
         printf("%s: %d\n", menu_names[i], total_menu[i]);
     }
-    
-    printf("\n===== Completed Orders =====\n");
 
+    printf("\n===== Completed Orders =====\n");
 
     int c = 0;
     for (int i = 0; i < count; i++)
     {
-        if(list[i]->status == 2)
+        if (list[i]->status == 2)
         {
-            printOneOrder(list[i],i);
+            printOneOrder(list[i], i);
             c++;
         }
     }
-    if(c == 0)printf("No completed orders.\n");
-    
+    if (c == 0)
+        printf("No completed orders.\n");
 
     printf("\n===== Pending Orders (Waiting / Cooking) =====\n");
     int pnd = 0;
     for (int i = 0; i < count; i++)
     {
-        if(list[i]->status != 2)
+        if (list[i]->status != 2)
         {
-            printOneOrder(list[i],i);
+            printOneOrder(list[i], i);
             pnd++;
         }
     }
-    if(pnd == 0)printf("No pending orders.\n");
+    if (pnd == 0)
+        printf("No pending orders.\n");
 
     printf("\n===== Top 3 Orders by Amount =====\n");
     // compare each order,
 
-    int limit = (count < 3)? count : 3;
+    int limit = (count < 3) ? count : 3;
     for (int j = 0; j < limit; j++)
     {
         int max_idx = -1;
         for (int i = 0; i < count; i++)
         {
-            if(!selected[i] && (max_idx == -1 || list[i]->total > list[max_idx]->total))
+            if (!selected[i] && (max_idx == -1 || list[i]->total > list[max_idx]->total))
             {
                 max_idx = i;
             }
         }
         selected[max_idx] = 1;
-        printf("%d.", j+1);
+        printf("%d.", j + 1);
         printOneOrder(list[max_idx], max_idx);
     }
 }
@@ -666,7 +667,7 @@ void filterByStatus()
 {
     int status;
     int found = 0;
-    if(count == 0)
+    if (count == 0)
     {
         printf("No orders.\n");
         return;
@@ -677,13 +678,13 @@ void filterByStatus()
     printf("\n===== %s orders =====\n", status_names[status]);
     for (int i = 0; i < count; i++)
     {
-        if(list[i]->status == status)
+        if (list[i]->status == status)
         {
-            printOneOrder(list[i],i);
+            printOneOrder(list[i], i);
             found++;
         }
     }
-    if(found == 0)
+    if (found == 0)
     {
         printf("No %s orders", status_names[status]);
     }
@@ -691,5 +692,4 @@ void filterByStatus()
     {
         printf("%d of %s order/s found.\n", found, status_names[status]);
     }
-    
 }

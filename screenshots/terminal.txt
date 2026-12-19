@@ -1,0 +1,33 @@
+## Screenshots
+
+### 1. List All Orders
+![List All Orders](screenshots/1.png)
+Shows all 20 orders loaded from `orders.txt`. Each order shows the customer name, the amount of steak (S), pasta (P) and pizza (Z), the total price and its status. All orders start as Waiting.
+
+### 2. Add Order
+![Add Order](screenshots/2.png)
+A new order for "Raian" is added with a memo and 1 of each menu (70,000 Won). The list now shows 21 orders, and the new one is added at the end as Waiting.
+
+### 3. Search Customer
+![Search Customer](screenshots/3.png)
+Searching with the keyword "Raian" uses `strstr()` to find every order whose customer name contains the keyword, and shows its full details.
+
+### 4. Edit Order
+![Edit Order](screenshots/4.png)
+Order 21 is edited because it is still Waiting. The memo and amounts are changed to 1 steak only, and the total is recalculated to 30,000 Won.
+
+### 5. Cancel Order
+![Cancel Order](screenshots/5.png)
+Order 1 (김민수) is canceled because it is Waiting. Its memory is freed, the other orders move one position forward, and the list now starts with 이서연.
+
+### 6. Start Cooking
+![Start Cooking](screenshots/6.png)
+Order 1 (이서연) changes from Waiting to Cooking with 30 minutes left. Every time the menu is shown, 10 minutes pass, so the list then shows "20 min left".
+
+### 7. Kitchen Status Report
+![Kitchen Status Report](screenshots/7.png)
+Shows the number of orders per status, the confirmed sales (Completed) and the expected sales (Waiting + Cooking), the total amount ordered of each menu, the Completed and Pending orders as separate lists, and the Top 3 orders by total price.
+
+### 8. Filter by Status (My menu)
+![Filter by Status](screenshots/8.png)
+My own feature. The user selects a status (0: Waiting, 1: Cooking, 2: Completed) and only the orders with that status are shown, together with how many were found. In this example, 19 orders are Waiting.
